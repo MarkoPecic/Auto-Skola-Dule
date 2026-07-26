@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto škola Dule — Kruševac &amp; Varvarin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B0C0E; --ink2:#14161A; --paper:#F3F1EC; --paper2:#E7E4DC;
+  --accent:#E23A2E; --muted:#7C7F86;
+  --disp:"Archivo",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--disp);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--ink)}
+::selection{background:var(--accent);color:#fff}
+@keyframes duleMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes duleMarqueeR{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+@keyframes duleUp{from{opacity:0;transform:translate3d(0,32px,0)}to{opacity:1;transform:none}}
+@keyframes duleFade{from{opacity:0}to{opacity:1}}
+@keyframes duleDash{to{background-position-x:-64px}}
+@keyframes duleDrive{0%{transform:translate3d(-190px,0,0)}100%{transform:translate3d(calc(100vw + 60px),0,0)}}
+@keyframes duleSpin{to{transform:rotate(360deg)}}
+@keyframes duleRoad{to{background-position-x:-120px}}
+@keyframes duleBump{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+iframe{border:0}
+@media (max-width:1100px){
+  [data-grid="5"]{grid-template-columns:repeat(2,1fr)!important;gap:22px!important}
+  [data-grid="4"]{grid-template-columns:repeat(2,1fr)!important}
+  [data-grid="3"]{grid-template-columns:1fr!important}
+  [data-grid="2"]{grid-template-columns:1fr!important;gap:40px!important}
+  [data-grid="2"] > div:last-child{padding-left:0!important}
+}
+@media (pointer:coarse){[data-pv]{display:none!important}}
+@media (max-width:820px){
+  #kategorije,#zasto,#cene,#kontakt,[data-wrap]{padding-left:20px!important;padding-right:20px!important}
+  #obuka > div,footer > div,#galerija > div{padding-left:20px!important;padding-right:20px!important}
+  [data-inner]{padding:104px 20px 116px!important}
+  [data-catrow]{grid-template-columns:1fr!important;gap:12px!important;padding:22px 0!important}
+  [data-catrow] [data-thumb]{display:block!important}
+  [data-catrow] [data-x]{display:none!important}
+  [data-catrow] [data-l]{font-size:34px!important}
+  #galerija img{height:210px!important;width:auto!important}
+  #kontakt [data-grid="2"] > div{padding:28px 0!important}
+  footer h2{font-size:38px!important}
+}
+@media (max-width:520px){
+  [data-grid="5"],[data-grid="4"]{grid-template-columns:1fr!important}
+  [data-inner]{padding:96px 18px 108px!important}
+  #kategorije,#zasto,#cene,#kontakt{padding-left:18px!important;padding-right:18px!important;padding-top:72px!important}
+  #galerija img{height:170px!important}
+}
+</style>
+</helmet>
+
+<div style="width:100%;overflow-x:hidden;background:var(--paper)">
+
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0B0C0E"/><rect x="30" y="30" width="20" height="20" fill="#F3F1EC"/><rect x="50" y="30" width="20" height="20" fill="#E23A2E"/><rect x="30" y="50" width="20" height="20" fill="#E23A2E"/><rect x="50" y="50" width="20" height="20" fill="#F3F1EC"/></svg></template>
+<div ref="{{ barRef }}" style="position:fixed;top:0;left:0;height:3px;width:0%;background:var(--accent);z-index:120"></div>
+
+<div ref="{{ loadRef }}" style="position:fixed;inset:0;z-index:200;background:#0A0B0D;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:opacity .8s ease,visibility .8s ease">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:54px">
+    <span style="display:grid;grid-template-columns:9px 9px;grid-template-rows:9px 9px;flex:none;border-radius:1px;overflow:hidden">
+      <span style="background:#F3F1EC"></span><span style="background:var(--accent)"></span>
+      <span style="background:var(--accent)"></span><span style="background:#F3F1EC"></span>
+    </span>
+    <span style="font-family:var(--disp);font-weight:900;font-stretch:118%;font-size:clamp(20px,2.6vw,30px);letter-spacing:-.02em;color:#F3F1EC">AUTO ŠKOLA DULE</span>
+  </div>
+
+  <div style="position:relative;width:100%;height:132px">
+    <div style="position:absolute;left:0;bottom:0;width:170px;height:78px;animation:duleDrive 2.4s linear infinite">
+      <div style="position:absolute;inset:0;animation:duleBump .7s ease-in-out infinite">
+        <div style="position:absolute;left:26px;bottom:38px;width:96px;height:30px;background:#F3F1EC;clip-path:polygon(16% 0,74% 0,100% 100%,0 100%)"></div>
+        <div style="position:absolute;left:36px;bottom:41px;width:74px;height:23px;background:#2A2E35;clip-path:polygon(18% 0,72% 0,96% 100%,4% 100%)"></div>
+        <div style="position:absolute;left:0;right:0;bottom:16px;height:26px;border-radius:7px 10px 4px 4px;background:#F3F1EC"></div>
+        <div style="position:absolute;right:0;bottom:32px;width:9px;height:6px;background:var(--accent);border-radius:2px"></div>
+        <div style="position:absolute;left:0;bottom:26px;width:7px;height:5px;background:rgba(226,58,46,.55);border-radius:2px"></div>
+        <div style="position:absolute;left:24px;bottom:2px;width:32px;height:32px;border-radius:999px;background:#14171C;border:1px solid rgba(243,241,236,.25);animation:duleSpin .5s linear infinite">
+          <div style="position:absolute;left:50%;top:4px;width:2px;height:24px;margin-left:-1px;background:rgba(243,241,236,.35)"></div>
+        </div>
+        <div style="position:absolute;right:20px;bottom:2px;width:32px;height:32px;border-radius:999px;background:#14171C;border:1px solid rgba(243,241,236,.25);animation:duleSpin .5s linear infinite">
+          <div style="position:absolute;left:50%;top:4px;width:2px;height:24px;margin-left:-1px;background:rgba(243,241,236,.35)"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="width:100%;height:1px;background:rgba(243,241,236,.28)"></div>
+  <div style="width:100%;height:22px;background-image:linear-gradient(to right,rgba(243,241,236,.5) 0 46px,transparent 46px 120px);background-size:120px 2px;background-repeat:repeat-x;background-position-y:10px;animation:duleRoad .6s linear infinite"></div>
+
+  <div ref="{{ loadPctRef }}" style="margin-top:44px;font-family:var(--mono);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(243,241,236,.5)">Učitavanje 0%</div>
+</div>
+
+<header ref="{{ hdrRef }}" style="position:fixed;top:0;left:0;right:0;z-index:110;padding:20px 24px;display:flex;align-items:stretch;justify-content:space-between;gap:20px;pointer-events:none">
+    <a href="#top" style="pointer-events:auto;display:flex;align-items:center;gap:11px;color:var(--ink);flex:none;height:44px;padding:0 16px;border-radius:8px;border:1px solid rgba(243,241,236,.16);background:rgba(9,10,12,.30);backdrop-filter:blur(16px) saturate(1.15);transition:background .5s ease,border-color .5s ease" data-navchip="1">
+      <span style="display:grid;grid-template-columns:8px 8px;grid-template-rows:8px 8px;flex:none;border-radius:1px;overflow:hidden">
+        <span style="background:var(--ink)"></span><span style="background:var(--accent)"></span>
+        <span style="background:var(--accent)"></span><span style="background:var(--ink)"></span>
+      </span>
+      <span style="font-family:var(--disp);font-weight:900;font-stretch:116%;letter-spacing:-.02em;font-size:16px;line-height:1">AUTO ŠKOLA DULE</span>
+    </a>
+    <div style="pointer-events:auto;display:flex;align-items:center;gap:10px;flex:none">
+    <nav data-navchip="1" style="display:flex;flex-wrap:nowrap;gap:2px;min-width:0;height:44px;align-items:center;padding:0 5px;border-radius:8px;border:1px solid rgba(243,241,236,.16);background:rgba(9,10,12,.30);backdrop-filter:blur(16px) saturate(1.15);font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;transition:background .5s ease,border-color .5s ease">
+      <a href="#kategorije" style="color:var(--ink);opacity:.74;display:flex;align-items:center;height:34px;padding:0 12px;border-radius:6px;transition:all .3s ease" style-hover="{opacity:1,background:'color-mix(in srgb, var(--ink) 12%, transparent)'}">Kategorije</a>
+      <a href="#obuka" style="color:var(--ink);opacity:.74;display:flex;align-items:center;height:34px;padding:0 12px;border-radius:6px;transition:all .3s ease" style-hover="{opacity:1,background:'color-mix(in srgb, var(--ink) 12%, transparent)'}">Obuka</a>
+      <a href="#zasto" style="color:var(--ink);opacity:.74;display:flex;align-items:center;height:34px;padding:0 12px;border-radius:6px;transition:all .3s ease" style-hover="{opacity:1,background:'color-mix(in srgb, var(--ink) 12%, transparent)'}">Zašto Dule</a>
+      <a href="#cene" style="color:var(--ink);opacity:.74;display:flex;align-items:center;height:34px;padding:0 12px;border-radius:6px;transition:all .3s ease" style-hover="{opacity:1,background:'color-mix(in srgb, var(--ink) 12%, transparent)'}">Cene</a>
+      <a href="#galerija" style="color:var(--ink);opacity:.74;display:flex;align-items:center;height:34px;padding:0 12px;border-radius:6px;transition:all .3s ease" style-hover="{opacity:1,background:'color-mix(in srgb, var(--ink) 12%, transparent)'}">Galerija</a>
+      <a href="#kontakt" style="color:var(--ink);opacity:.74;display:flex;align-items:center;height:34px;padding:0 12px;border-radius:6px;transition:all .3s ease" style-hover="{opacity:1,background:'color-mix(in srgb, var(--ink) 12%, transparent)'}">Kontakt</a>
+    </nav>
+      <a href="tel:0606037037" data-navphone="1" data-navchip="1" style="display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--ink);height:44px;padding:0 16px;border-radius:8px;border:1px solid rgba(243,241,236,.16);background:rgba(9,10,12,.30);backdrop-filter:blur(16px) saturate(1.15);transition:all .35s ease" style-hover="{color:'var(--accent)'}"><span style="width:6px;height:6px;border-radius:999px;background:var(--accent);flex:none"></span>060 6 037 037</a>
+      <button type="button" data-navmenu="1" data-navchip="1" onClick="{{ toggleMenu }}" aria-label="Meni" style="display:none;align-items:center;gap:9px;height:44px;padding:0 16px;border-radius:8px;border:1px solid rgba(243,241,236,.16);background:rgba(9,10,12,.30);backdrop-filter:blur(16px) saturate(1.15);color:var(--ink);font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer">
+        <span style="display:grid;gap:4px;flex:none">
+          <span style="display:block;width:16px;height:1.5px;background:currentColor"></span>
+          <span style="display:block;width:16px;height:1.5px;background:currentColor"></span>
+        </span>Meni
+      </button>
+      <a href="https://autoskoladule.rs/online-upis/" target="_blank" style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--accent);height:44px;display:inline-flex;align-items:center;padding:0 22px;border-radius:8px;transition:all .35s cubic-bezier(.2,.8,.2,1)" style-hover="{background:'#FBFAF7',color:'#0B0C0E'}">Online upis</a>
+    </div>
+</header>
+
+<div ref="{{ panelRef }}" onClick="{{ panelClick }}" style="position:fixed;inset:0;z-index:150;background:rgba(9,10,12,.97);backdrop-filter:blur(10px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s ease,visibility .4s ease;display:flex;flex-direction:column;padding:96px 24px 32px;color:var(--paper)">
+  <button type="button" onClick="{{ toggleMenu }}" aria-label="Zatvori" style="position:absolute;top:20px;right:24px;height:44px;padding:0 16px;border-radius:8px;border:1px solid rgba(243,241,236,.2);background:transparent;color:#F3F1EC;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer">Zatvori ✕</button>
+  <nav style="display:grid;gap:2px;font-family:var(--disp);font-weight:900;font-stretch:116%;letter-spacing:-.03em">
+    <a href="#kategorije" style="color:#F3F1EC;font-size:clamp(30px,8vw,44px);padding:12px 0;border-bottom:1px solid rgba(243,241,236,.14)">Kategorije</a>
+    <a href="#obuka" style="color:#F3F1EC;font-size:clamp(30px,8vw,44px);padding:12px 0;border-bottom:1px solid rgba(243,241,236,.14)">Obuka</a>
+    <a href="#zasto" style="color:#F3F1EC;font-size:clamp(30px,8vw,44px);padding:12px 0;border-bottom:1px solid rgba(243,241,236,.14)">Zašto Dule</a>
+    <a href="#cene" style="color:#F3F1EC;font-size:clamp(30px,8vw,44px);padding:12px 0;border-bottom:1px solid rgba(243,241,236,.14)">Cene</a>
+    <a href="#galerija" style="color:#F3F1EC;font-size:clamp(30px,8vw,44px);padding:12px 0;border-bottom:1px solid rgba(243,241,236,.14)">Galerija</a>
+    <a href="#kontakt" style="color:#F3F1EC;font-size:clamp(30px,8vw,44px);padding:12px 0;border-bottom:1px solid rgba(243,241,236,.14)">Kontakt</a>
+  </nav>
+  <div style="margin-top:auto;display:flex;flex-direction:column;gap:12px;padding-top:32px">
+    <a href="tel:0606037037" style="display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:15px;color:#F3F1EC"><span style="width:6px;height:6px;border-radius:999px;background:var(--accent);flex:none"></span>060 6 037 037</a>
+    <a href="mailto:autoskoladule@gmail.com" style="font-family:var(--mono);font-size:13px;color:rgba(243,241,236,.6)">autoskoladule@gmail.com</a>
+    <a href="https://autoskoladule.rs/online-upis/" target="_blank" style="margin-top:8px;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:#fff;height:52px;border-radius:8px;font-weight:700;font-size:16px">Upiši se online →</a>
+  </div>
+</div>
+
+<section id="top" style="position:relative;width:100vw;margin-left:calc(50% - 50vw);min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)">
+  <img src="assets/hero.jpg" alt="Instruktor i kandidat na poligonu" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;animation:duleFade 1.4s ease both" />
+  <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(9,10,12,.765) 0%,rgba(9,10,12,.61) 42%,rgba(9,10,12,.36) 100%)"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(9,10,12,.75) 0%,rgba(9,10,12,.15) 46%,rgba(9,10,12,.29) 100%)"></div>
+  <div style="position:relative;width:100%;max-width:1440px;margin:0 auto;padding:120px 32px 128px;color:var(--paper)" data-inner="1">
+  <div style="animation:duleUp .9s cubic-bezier(.16,1,.3,1) both">
+    <div style="font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px">
+      <span style="width:26px;height:1px;background:var(--accent)"></span>Kruševac &amp; Varvarin · Rasinski okrug
+    </div>
+    <h1 style="margin:22px 0 0;font-weight:900;font-stretch:120%;font-size:clamp(46px,6.8vw,110px);line-height:.9;letter-spacing:-.035em;text-wrap:balance;color:#FBFAF7;text-shadow:0 2px 40px rgba(0,0,0,.45)">Za volan<br>bez <span style="color:var(--accent)">treme.</span></h1>
+    <p style="margin:26px 0 0;max-width:46ch;font-size:18.5px;line-height:1.55;color:rgba(243,241,236,.82);text-wrap:pretty">Biraš instruktora, vozilo i termin. Preko 80% kandidata dolazi na preporuku.</p>
+    <div style="display:flex;gap:14px;margin-top:34px;flex-wrap:wrap">
+      <a href="https://autoskoladule.rs/online-upis/" target="_blank" style="display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:#fff;padding:17px 26px;border-radius:8px;font-weight:700;font-size:15.5px;letter-spacing:-.01em;transition:all .4s cubic-bezier(.2,.8,.2,1)" style-hover="{background:'#FBFAF7',color:'#0B0C0E',transform:'translateY(-3px)'}">Upiši se online<span style="font-family:var(--mono)">→</span></a>
+      <a href="#kategorije" style="display:inline-flex;align-items:center;gap:10px;color:#FBFAF7;padding:17px 26px;border-radius:8px;border:1px solid rgba(243,241,236,.42);font-weight:600;font-size:15.5px;backdrop-filter:blur(6px);transition:all .4s cubic-bezier(.2,.8,.2,1)" style-hover="{borderColor:'#FBFAF7',background:'rgba(243,241,236,.12)'}">8 kategorija obuke</a>
+    </div>
+    <div style="display:flex;gap:56px;margin-top:56px;padding-bottom:8px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(243,241,236,.66)">
+      <div><div data-hero="1" data-count="12" style="font-family:var(--disp);font-weight:900;font-stretch:118%;font-size:clamp(44px,4.6vw,64px);line-height:.94;color:#FBFAF7;letter-spacing:-.035em;text-shadow:0 2px 30px rgba(0,0,0,.4)">12</div>vozila</div>
+      <div><div data-hero="1" data-count="2" style="font-family:var(--disp);font-weight:900;font-stretch:118%;font-size:clamp(44px,4.6vw,64px);line-height:.94;color:#FBFAF7;letter-spacing:-.035em;text-shadow:0 2px 30px rgba(0,0,0,.4)">2</div>lokacije</div>
+      <div><div data-hero="1" data-count="80" data-suffix="%" style="font-family:var(--disp);font-weight:900;font-stretch:118%;font-size:clamp(44px,4.6vw,64px);line-height:.94;color:#FBFAF7;letter-spacing:-.035em;text-shadow:0 2px 30px rgba(0,0,0,.4)">80%</div>na preporuku</div>
+    </div>
+  </div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;z-index:3;background:rgba(9,10,12,.58);backdrop-filter:blur(8px);border-top:1px solid rgba(243,241,236,.16);color:var(--paper);overflow:hidden;padding:14px 0">
+  <div style="display:flex;width:max-content;animation:duleMarquee 34s linear infinite;font-family:var(--disp);font-weight:900;font-stretch:112%;font-size:22px;letter-spacing:-.01em;text-transform:uppercase">
+    <div style="display:flex;gap:34px;padding-right:34px;align-items:center">
+      <span>A · A1 · A2 · AM</span><span style="color:var(--accent)">✳</span><span>B · BE</span><span style="color:var(--accent)">✳</span><span>C · CE</span><span style="color:var(--accent)">✳</span><span>Online predavanja</span><span style="color:var(--accent)">✳</span><span>Kondicioni časovi</span><span style="color:var(--accent)">✳</span>
+      <span>A · A1 · A2 · AM</span><span style="color:var(--accent)">✳</span><span>B · BE</span><span style="color:var(--accent)">✳</span><span>C · CE</span><span style="color:var(--accent)">✳</span><span>Online predavanja</span><span style="color:var(--accent)">✳</span><span>Kondicioni časovi</span><span style="color:var(--accent)">✳</span>
+    </div>
+    <div style="display:flex;gap:34px;padding-right:34px;align-items:center">
+      <span>A · A1 · A2 · AM</span><span style="color:var(--accent)">✳</span><span>B · BE</span><span style="color:var(--accent)">✳</span><span>C · CE</span><span style="color:var(--accent)">✳</span><span>Online predavanja</span><span style="color:var(--accent)">✳</span><span>Kondicioni časovi</span><span style="color:var(--accent)">✳</span>
+      <span>A · A1 · A2 · AM</span><span style="color:var(--accent)">✳</span><span>B · BE</span><span style="color:var(--accent)">✳</span><span>C · CE</span><span style="color:var(--accent)">✳</span><span>Online predavanja</span><span style="color:var(--accent)">✳</span><span>Kondicioni časovi</span><span style="color:var(--accent)">✳</span>
+    </div>
+  </div>
+</div>
+  <div style="position:absolute;right:32px;bottom:96px;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,241,236,.62)">Skroluj<span style="display:block;width:44px;height:1px;background:rgba(243,241,236,.5)"></span></div>
+</section>
+
+<section id="kategorije" onMouseMove="{{ catMove }}" style="position:relative;max-width:1440px;margin:0 auto;padding:110px 32px 40px">
+  <div data-r="1" style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;border-bottom:1px solid rgba(11,12,14,.14);padding-bottom:26px">
+    <div>
+      <div style="font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)">01 — Kategorije</div>
+      <h2 style="margin:14px 0 0;font-weight:900;font-stretch:118%;font-size:clamp(34px,4.6vw,64px);line-height:.94;letter-spacing:-.03em">Šta želiš da voziš?</h2>
+    </div>
+    <p style="margin:0;max-width:34ch;font-size:16px;line-height:1.6;color:#3B3E44">Od mopeda do šlepera. Svaka kategorija ima svoje uslove upisa — prevuci kursorom kroz listu.</p>
+  </div>
+
+  <div ref="{{ pvRef }}" data-pv="1" style="position:absolute;top:0;left:0;width:280px;height:200px;pointer-events:none;opacity:0;transform:translate3d(-50%,-50%,0) scale(.92);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.8,.2,1);z-index:20;overflow:hidden;background:var(--ink2)">
+    <img ref="{{ pvImgRef }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
+  </div>
+
+  <div style="display:flex;flex-direction:column">
+    <a href="https://autoskoladule.rs/obuka-vozaca-za-a-kategoriju/" target="_blank" data-cat="1" data-img="assets/galerija-1.jpg" onMouseEnter="{{ catEnter }}" onMouseLeave="{{ catLeave }}" data-catrow="1" style="display:grid;grid-template-columns:64px 130px 1fr auto;gap:24px;align-items:center;padding:30px 8px;border-bottom:1px solid rgba(11,12,14,.14);color:var(--ink);transition:padding .4s cubic-bezier(.2,.8,.2,1),background .4s ease">
+      <img data-thumb="1" src="assets/galerija-1.jpg" alt="" style="display:none;width:100%;height:190px;object-fit:cover;border-radius:8px" />
+      <span style="font-family:var(--mono);font-size:12px;color:var(--muted)">01</span>
+      <span data-l="1" style="font-weight:900;font-stretch:125%;font-size:46px;line-height:1;letter-spacing:-.04em;transition:color .35s ease">A</span>
+      <span style="font-size:16.5px;color:#3B3E44;max-width:52ch">Motocikli i teški tricikli snage motora veće od 15 kW. Sa AM, A1 i A2 pokrivamo i mopede i lakše motore.</span>
+      <span data-x="1" style="font-family:var(--mono);font-size:13px;opacity:.35;transition:all .35s ease">→</span>
+    </a>
+    <a href="https://autoskoladule.rs/obuka-vozaca-za-a1-kategoriju/" target="_blank" data-cat="2" data-img="assets/galerija-5.jpg" onMouseEnter="{{ catEnter }}" onMouseLeave="{{ catLeave }}" data-catrow="1" style="display:grid;grid-template-columns:64px 130px 1fr auto;gap:24px;align-items:center;padding:30px 8px;border-bottom:1px solid rgba(11,12,14,.14);color:var(--ink);transition:padding .4s cubic-bezier(.2,.8,.2,1),background .4s ease">
+      <img data-thumb="1" src="assets/galerija-5.jpg" alt="" style="display:none;width:100%;height:190px;object-fit:cover;border-radius:8px" />
+      <span style="font-family:var(--mono);font-size:12px;color:var(--muted)">02</span>
+      <span data-l="1" style="font-weight:900;font-stretch:125%;font-size:46px;line-height:1;letter-spacing:-.04em;transition:color .35s ease">A1 · A2 · AM</span>
+      <span style="font-size:16.5px;color:#3B3E44;max-width:52ch">Prvi motor ili moped — upis od 15, odnosno 16 godina, uz saglasnost roditelja.</span>
+      <span data-x="1" style="font-family:var(--mono);font-size:13px;opacity:.35;transition:all .35s ease">→</span>
+    </a>
+    <a href="https://autoskoladule.rs/obuka-vozaca-za-b-kategoriju/" target="_blank" data-cat="3" data-img="assets/galerija-7.jpg" onMouseEnter="{{ catEnter }}" onMouseLeave="{{ catLeave }}" data-catrow="1" style="display:grid;grid-template-columns:64px 130px 1fr auto;gap:24px;align-items:center;padding:30px 8px;border-bottom:1px solid rgba(11,12,14,.14);color:var(--ink);transition:padding .4s cubic-bezier(.2,.8,.2,1),background .4s ease">
+      <img data-thumb="1" src="assets/galerija-7.jpg" alt="" style="display:none;width:100%;height:190px;object-fit:cover;border-radius:8px" />
+      <span style="font-family:var(--mono);font-size:12px;color:var(--muted)">03</span>
+      <span data-l="1" style="font-weight:900;font-stretch:125%;font-size:46px;line-height:1;letter-spacing:-.04em;transition:color .35s ease">B</span>
+      <span style="font-size:16.5px;color:#3B3E44;max-width:52ch">Najtraženija obuka: 40 časova teorije, test, 40 časova vožnje, ispit. Upis sa 16, ispit sa 17 godina.</span>
+      <span data-x="1" style="font-family:var(--mono);font-size:13px;opacity:.35;transition:all .35s ease">→</span>
+    </a>
+    <a href="https://autoskoladule.rs/obuka-vozaca-za-be-kategoriju/" target="_blank" data-cat="4" data-img="assets/galerija-6.jpg" onMouseEnter="{{ catEnter }}" onMouseLeave="{{ catLeave }}" data-catrow="1" style="display:grid;grid-template-columns:64px 130px 1fr auto;gap:24px;align-items:center;padding:30px 8px;border-bottom:1px solid rgba(11,12,14,.14);color:var(--ink);transition:padding .4s cubic-bezier(.2,.8,.2,1),background .4s ease">
+      <img data-thumb="1" src="assets/galerija-6.jpg" alt="" style="display:none;width:100%;height:190px;object-fit:cover;border-radius:8px" />
+      <span style="font-family:var(--mono);font-size:12px;color:var(--muted)">04</span>
+      <span data-l="1" style="font-weight:900;font-stretch:125%;font-size:46px;line-height:1;letter-spacing:-.04em;transition:color .35s ease">BE</span>
+      <span style="font-size:16.5px;color:#3B3E44;max-width:52ch">Automobil sa prikolicom — za vikendice, čamce i prikolice teže od 750 kg.</span>
+      <span data-x="1" style="font-family:var(--mono);font-size:13px;opacity:.35;transition:all .35s ease">→</span>
+    </a>
+    <a href="https://autoskoladule.rs/obuka-vozaca-za-c-kategoriju/" target="_blank" data-cat="5" data-img="assets/galerija-2.jpg" onMouseEnter="{{ catEnter }}" onMouseLeave="{{ catLeave }}" data-catrow="1" style="display:grid;grid-template-columns:64px 130px 1fr auto;gap:24px;align-items:center;padding:30px 8px;border-bottom:1px solid rgba(11,12,14,.14);color:var(--ink);transition:padding .4s cubic-bezier(.2,.8,.2,1),background .4s ease">
+      <img data-thumb="1" src="assets/galerija-2.jpg" alt="" style="display:none;width:100%;height:190px;object-fit:cover;border-radius:8px" />
+      <span style="font-family:var(--mono);font-size:12px;color:var(--muted)">05</span>
+      <span data-l="1" style="font-weight:900;font-stretch:125%;font-size:46px;line-height:1;letter-spacing:-.04em;transition:color .35s ease">C</span>
+      <span style="font-size:16.5px;color:#3B3E44;max-width:52ch">Kamion. Upis sa 20 godina, praktični ispit sa navršenih 21. Nove grupe svakog meseca.</span>
+      <span data-x="1" style="font-family:var(--mono);font-size:13px;opacity:.35;transition:all .35s ease">→</span>
+    </a>
+    <a href="https://autoskoladule.rs/obuka-vozaca-za-ce-kategoriju/" target="_blank" data-cat="6" data-img="assets/galerija-3.jpg" onMouseEnter="{{ catEnter }}" onMouseLeave="{{ catLeave }}" data-catrow="1" style="display:grid;grid-template-columns:64px 130px 1fr auto;gap:24px;align-items:center;padding:30px 8px;border-bottom:1px solid rgba(11,12,14,.14);color:var(--ink);transition:padding .4s cubic-bezier(.2,.8,.2,1),background .4s ease">
+      <img data-thumb="1" src="assets/galerija-3.jpg" alt="" style="display:none;width:100%;height:190px;object-fit:cover;border-radius:8px" />
+      <span style="font-family:var(--mono);font-size:12px;color:var(--muted)">06</span>
+      <span data-l="1" style="font-weight:900;font-stretch:125%;font-size:46px;line-height:1;letter-spacing:-.04em;transition:color .35s ease">CE</span>
+      <span style="font-size:16.5px;color:#3B3E44;max-width:52ch">Šleper i tegljač sa prikolicom — profesionalna nadogradnja na C kategoriju.</span>
+      <span data-x="1" style="font-family:var(--mono);font-size:13px;opacity:.35;transition:all .35s ease">→</span>
+    </a>
+  </div>
+  <div data-r="1" style="margin-top:22px;font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--muted)">Cenu i uslove plaćanja na rate pitaj direktno — <a href="tel:0606037037">060 6 037 037</a></div>
+</section>
+
+<section id="obuka" style="background:var(--ink);color:var(--paper);margin-top:96px;padding:104px 0">
+  <div style="max-width:1440px;margin:0 auto;padding:0 32px">
+    <div data-r="1" style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap">
+      <div>
+        <div style="font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)">02 — Kako to ide</div>
+        <h2 style="margin:14px 0 0;font-weight:900;font-stretch:118%;font-size:clamp(34px,4.6vw,64px);line-height:.94;letter-spacing:-.03em">Od upisa do dozvole,<br>u pet koraka.</h2>
+      </div>
+      <a href="https://autoskoladule.rs/video-lekcije/" target="_blank" style="font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--paper);border-bottom:1px solid var(--accent);padding-bottom:6px" style-hover="{color:'var(--accent)'}">Online predavanja →</a>
+    </div>
+
+    <div data-r="1" style="margin-top:62px;height:2px;background-image:linear-gradient(to right,rgba(243,241,236,.42) 0 32px,transparent 32px 64px);background-size:64px 2px;animation:duleDash 2.4s linear infinite"></div>
+
+    <div data-grid="5" style="display:grid;grid-template-columns:repeat(5,1fr);gap:28px;margin-top:34px">
+      <div data-r="1" style="border-top:2px solid var(--accent);padding-top:20px">
+        <div style="font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.1em">KORAK 01</div>
+        <h3 style="margin:12px 0 8px;font-weight:800;font-size:21px;letter-spacing:-.02em">Online upis</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.6;color:rgba(243,241,236,.62)">Popuniš formu iz fotelje. Zoveš nas samo ako želiš da baš sve proverimo telefonom.</p>
+      </div>
+      <div data-r="1" style="border-top:2px solid rgba(243,241,236,.24);padding-top:20px">
+        <div style="font-family:var(--mono);font-size:12px;color:rgba(243,241,236,.5);letter-spacing:.1em">KORAK 02</div>
+        <h3 style="margin:12px 0 8px;font-weight:800;font-size:21px;letter-spacing:-.02em">40 časova teorije</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.6;color:rgba(243,241,236,.62)">U učionici ili preko snimaka — svaku lekciju možeš odgledati neograničeno puta.</p>
+      </div>
+      <div data-r="1" style="border-top:2px solid rgba(243,241,236,.24);padding-top:20px">
+        <div style="font-family:var(--mono);font-size:12px;color:rgba(243,241,236,.5);letter-spacing:.1em">KORAK 03</div>
+        <h3 style="margin:12px 0 8px;font-weight:800;font-size:21px;letter-spacing:-.02em">Test</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.6;color:rgba(243,241,236,.62)">Pre testa radiš probne zadatke sa predavačem dok ne budeš siguran.</p>
+      </div>
+      <div data-r="1" style="border-top:2px solid rgba(243,241,236,.24);padding-top:20px">
+        <div style="font-family:var(--mono);font-size:12px;color:rgba(243,241,236,.5);letter-spacing:.1em">KORAK 04</div>
+        <h3 style="margin:12px 0 8px;font-weight:800;font-size:21px;letter-spacing:-.02em">40 časova vožnje</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.6;color:rgba(243,241,236,.62)">Ti biraš instruktora, vozilo i termin. Poligon, grad, otvoreni put i noćna vožnja.</p>
+      </div>
+      <div data-r="1" style="border-top:2px solid rgba(243,241,236,.24);padding-top:20px">
+        <div style="font-family:var(--mono);font-size:12px;color:rgba(243,241,236,.5);letter-spacing:.1em">KORAK 05</div>
+        <h3 style="margin:12px 0 8px;font-weight:800;font-size:21px;letter-spacing:-.02em">Ispit</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.6;color:rgba(243,241,236,.62)">Izlaziš na ispit tek kada i instruktor i ti znate da si spreman.</p>
+      </div>
+    </div>
+
+    <div data-grid="4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:82px;background:rgba(243,241,236,.16)">
+      <div data-r="1" style="background:var(--ink);padding:30px 26px">
+        <div data-count="80" data-suffix="%" style="font-weight:900;font-stretch:120%;font-size:clamp(38px,5vw,64px);line-height:1;letter-spacing:-.04em">80%</div>
+        <div style="margin-top:10px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(243,241,236,.55)">kandidata na preporuku</div>
+      </div>
+      <div data-r="1" style="background:var(--ink);padding:30px 26px">
+        <div data-count="12" style="font-weight:900;font-stretch:120%;font-size:clamp(38px,5vw,64px);line-height:1;letter-spacing:-.04em">12</div>
+        <div style="margin-top:10px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(243,241,236,.55)">vozila u voznom parku</div>
+      </div>
+      <div data-r="1" style="background:var(--ink);padding:30px 26px">
+        <div data-count="8" style="font-weight:900;font-stretch:120%;font-size:clamp(38px,5vw,64px);line-height:1;letter-spacing:-.04em">8</div>
+        <div style="margin-top:10px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(243,241,236,.55)">kategorija obuke</div>
+      </div>
+      <div data-r="1" style="background:var(--ink);padding:30px 26px">
+        <div data-count="5" style="font-weight:900;font-stretch:120%;font-size:clamp(38px,5vw,64px);line-height:1;letter-spacing:-.04em">5</div>
+        <div style="margin-top:10px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(243,241,236,.55)">predavača i ispitivača</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="zasto" style="max-width:1440px;margin:0 auto;padding:110px 32px">
+  <div data-grid="2" style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center">
+    <div data-r="1" style="position:relative">
+      <img src="assets/galerija-4.jpg" alt="Zid sa fotografijama kandidata" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block">
+      <div style="position:absolute;right:-20px;bottom:-28px;background:var(--paper);border:1px solid rgba(11,12,14,.14);padding:20px 24px;max-width:250px">
+        <div style="font-weight:900;font-stretch:120%;font-size:34px;letter-spacing:-.03em;line-height:1">Zid slavnih</div>
+        <div style="margin-top:8px;font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--muted)">Svaka fotografija je kandidat koji je položio iz prvog puta.</div>
+      </div>
+    </div>
+    <div data-r="1">
+      <div style="font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)">03 — Zašto baš mi</div>
+      <h2 style="margin:14px 0 0;font-weight:900;font-stretch:118%;font-size:clamp(32px,4.2vw,56px);line-height:.96;letter-spacing:-.03em">Nismo najveći.<br>Ali smo najuporniji.</h2>
+      <p style="margin:24px 0 0;font-size:17px;line-height:1.62;color:#3B3E44;max-width:50ch;text-wrap:pretty">Trudimo se da svaki kandidat položi iz prvog puta. Instruktori te savetuju kako da prebrodiš tremu na ispitu i na koje delove vožnje da posebno paziš. Statistika nas drži u vrhu najuspešnijih auto škola u Rasinskom okrugu.</p>
+      <div style="display:grid;gap:1px;background:rgba(11,12,14,.14);margin-top:34px">
+        <div style="background:var(--paper);padding:18px 4px;display:flex;gap:16px;align-items:baseline"><span style="font-family:var(--mono);font-size:12px;color:var(--accent)">01</span><div><strong style="font-weight:800;font-size:17px">Biraš instruktora i termin</strong><div style="font-size:14.5px;color:#3B3E44;margin-top:4px">Vožnja se zakazuje oko tvoje škole ili posla, ne obrnuto.</div></div></div>
+        <div style="background:var(--paper);padding:18px 4px;display:flex;gap:16px;align-items:baseline"><span style="font-family:var(--mono);font-size:12px;color:var(--accent)">02</span><div><strong style="font-weight:800;font-size:17px">Sva predavanja i online</strong><div style="font-size:14.5px;color:#3B3E44;margin-top:4px">Propušten čas nije problem — snimak te čeka.</div></div></div>
+        <div style="background:var(--paper);padding:18px 4px;display:flex;gap:16px;align-items:baseline"><span style="font-family:var(--mono);font-size:12px;color:var(--accent)">03</span><div><strong style="font-weight:800;font-size:17px">Dve lokacije, isti tim</strong><div style="font-size:14.5px;color:#3B3E44;margin-top:4px">Kruševac i Varvarin — dolaziš tamo gde ti je bliže.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="max-width:1440px;margin:0 auto;padding:0 32px 110px">
+  <div data-r="1" style="font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid rgba(11,12,14,.14);padding-bottom:20px">04 — Sve što ti treba, online</div>
+  <div data-grid="3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(11,12,14,.14)">
+    <a href="https://autoskoladule.rs/online-upis/" target="_blank" data-r="1" style="background:var(--paper);color:var(--ink);padding:38px 32px 32px;display:flex;flex-direction:column;gap:14px;min-height:290px;transition:background .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)" style-hover="{background:'var(--ink)',color:'var(--paper)'}">
+      <span style="font-family:var(--mono);font-size:12px;letter-spacing:.08em;opacity:.55">01</span>
+      <h3 style="margin:0;font-weight:900;font-stretch:116%;font-size:30px;letter-spacing:-.03em;line-height:1.02">Online upis</h3>
+      <p style="margin:0;font-size:15.5px;line-height:1.6;opacity:.72">Jedan klik, par podataka i mesto u sledećoj grupi je tvoje.</p>
+      <span style="margin-top:auto;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)">Upiši se →</span>
+    </a>
+    <a href="https://autoskoladule.rs/video-lekcije/" target="_blank" data-r="1" style="background:var(--paper);color:var(--ink);padding:38px 32px 32px;display:flex;flex-direction:column;gap:14px;min-height:290px;transition:background .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)" style-hover="{background:'var(--ink)',color:'var(--paper)'}">
+      <span style="font-family:var(--mono);font-size:12px;letter-spacing:.08em;opacity:.55">02</span>
+      <h3 style="margin:0;font-weight:900;font-stretch:116%;font-size:30px;letter-spacing:-.03em;line-height:1.02">Video lekcije</h3>
+      <p style="margin:0;font-size:15.5px;line-height:1.6;opacity:.72">Cela teorija snimljena. Gledaš od kuće, kad hoćeš i koliko puta hoćeš.</p>
+      <span style="margin-top:auto;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)">Pogledaj →</span>
+    </a>
+    <a href="https://autoskoladule.rs/dodatni-casovi-voznje/" target="_blank" data-r="1" style="background:var(--paper);color:var(--ink);padding:38px 32px 32px;display:flex;flex-direction:column;gap:14px;min-height:290px;transition:background .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)" style-hover="{background:'var(--ink)',color:'var(--paper)'}">
+      <span style="font-family:var(--mono);font-size:12px;letter-spacing:.08em;opacity:.55">03</span>
+      <h3 style="margin:0;font-weight:900;font-stretch:116%;font-size:30px;letter-spacing:-.03em;line-height:1.02">Kondicioni časovi</h3>
+      <p style="margin:0;font-size:15.5px;line-height:1.6;opacity:.72">Imaš dozvolu, a ne voziš? Vraćamo te za volan bez pritiska.</p>
+      <span style="margin-top:auto;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)">Pročitaj više →</span>
+    </a>
+  </div>
+</section>
+
+<section id="galerija" style="background:var(--paper2);padding:96px 0">
+  <div style="max-width:1440px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap">
+    <div data-r="1">
+      <div style="font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)">05 — Galerija</div>
+      <h2 style="margin:14px 0 0;font-weight:900;font-stretch:118%;font-size:clamp(32px,4.2vw,56px);line-height:.96;letter-spacing:-.03em">Ovako izgleda kod nas.</h2>
+    </div>
+    <a href="https://autoskoladule.rs/galerija/" target="_blank" style="font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--accent);padding-bottom:6px">Cela galerija →</a>
+  </div>
+  <div style="margin-top:46px;overflow:hidden">
+    <div style="display:flex;width:max-content;gap:18px;animation:duleMarquee 46s linear infinite">
+      <div style="display:flex;gap:18px">
+        <img src="assets/galerija-2.jpg" alt="Teorijska nastava" style="height:290px;width:400px;object-fit:cover;display:block;filter:saturate(.92)">
+        <img src="assets/galerija-7.jpg" alt="Vozilo za obuku" style="height:290px;width:400px;object-fit:cover;display:block;filter:saturate(.92)">
+        <img src="assets/galerija-3.jpg" alt="Kancelarija auto škole" style="height:290px;width:300px;object-fit:cover;display:block;filter:saturate(.92)">
+        <img src="assets/galerija-1.jpg" alt="Iz vozila" style="height:290px;width:380px;object-fit:cover;display:block;filter:saturate(.92)">
+        <img src="assets/galerija-5.jpg" alt="Saobraćajni znakovi" style="height:290px;width:340px;object-fit:cover;display:block;filter:saturate(.92)">
+        <img src="assets/galerija-4.jpg" alt="Zid sa fotografijama" style="height:290px;width:400px;object-fit:cover;display:block;filter:saturate(.92)">
+        <img src="assets/galerija-6.jpg" alt="Vizit karta auto škole" style="height:290px;width:340px;object-fit:cover;display:block;filter:saturate(.92)">
+      </div>
+      <div style="display:flex;gap:18px">
+        <img src="assets/galerija-2.jpg" alt="" style="height:290px;width:400px;object-fit:cover;display:block;filter:saturate(.92)">
+        <img src="assets/galerija-7.jpg" alt="" style="height:290px;width:400px;object-fit:cover;display:block;filter:saturate(.92)">
+        <img src="assets/galerija-3.jpg" alt="" style="height:290px;width:300px;object-fit:cover;display:block;filter:saturate(.92)">
+        <img src="assets/galerija-1.jpg" alt="" style="height:290px;width:380px;object-fit:cover;display:block;filter:saturate(.92)">
+        <img src="assets/galerija-5.jpg" alt="" style="height:290px;width:340px;object-fit:cover;display:block;filter:saturate(.92)">
+        <img src="assets/galerija-4.jpg" alt="" style="height:290px;width:400px;object-fit:cover;display:block;filter:saturate(.92)">
+        <img src="assets/galerija-6.jpg" alt="" style="height:290px;width:340px;object-fit:cover;display:block;filter:saturate(.92)">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cene" style="max-width:1440px;margin:0 auto;padding:110px 32px 0">
+  <div data-r="1" style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;border-bottom:1px solid rgba(11,12,14,.14);padding-bottom:26px">
+    <div>
+      <div style="font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)">06 — Cenovnik</div>
+      <h2 style="margin:14px 0 0;font-weight:900;font-stretch:118%;font-size:clamp(34px,4.6vw,64px);line-height:.94;letter-spacing:-.03em">Sve se plaća<br />na rate, bez kamate.</h2>
+    </div>
+    <p style="margin:0;max-width:34ch;font-size:16px;line-height:1.6;color:#3B3E44">U cenu obuke ulaze teorijska nastava, praktični časovi i pripreme za ispit. Ispitne takse i lekarski pregled se plaćaju odvojeno.</p>
+  </div>
+  <div data-grid="3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(11,12,14,.14)">
+    <div data-r="1" style="background:var(--paper);padding:36px 30px 32px;display:flex;flex-direction:column;gap:18px;min-height:400px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+        <span style="font-weight:900;font-stretch:122%;font-size:42px;line-height:1;letter-spacing:-.04em">A · A1 · A2 · AM</span>
+      </div>
+      <div style="font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">motocikli i mopedi</div>
+      <div style="display:grid;gap:9px;font-size:15.5px;color:#3B3E44">
+        <div>Teorijska nastava + test</div>
+        <div>Praktična obuka na poligonu i u gradu</div>
+        <div>Oprema za vožnju uključena</div>
+      </div>
+      <div style="margin-top:auto;padding-top:20px;border-top:1px solid rgba(11,12,14,.14)">
+        <div style="font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">cena</div>
+        <div style="margin-top:6px;font-weight:900;font-stretch:118%;font-size:26px;letter-spacing:-.02em">Na upit</div>
+        <a href="tel:0606037037" style="display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)">Pozovi za cenu →</a>
+      </div>
+    </div>
+    <div data-r="1" style="background:var(--ink);color:var(--paper);padding:36px 30px 32px;display:flex;flex-direction:column;gap:18px;min-height:400px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+        <span style="font-weight:900;font-stretch:122%;font-size:42px;line-height:1;letter-spacing:-.04em">B · BE</span>
+        <span style="font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:#fff;padding:6px 10px;border-radius:6px">najtraženije</span>
+      </div>
+      <div style="font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(243,241,236,.55)">automobil i prikolica</div>
+      <div style="display:grid;gap:9px;font-size:15.5px;color:rgba(243,241,236,.78)">
+        <div>40 časova teorije + test</div>
+        <div>40 časova vožnje + ispit</div>
+        <div>Online video lekcije uključene</div>
+        <div>Biraš instruktora, vozilo i termin</div>
+      </div>
+      <div style="margin-top:auto;padding-top:20px;border-top:1px solid rgba(243,241,236,.2)">
+        <div style="font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,241,236,.55)">cena</div>
+        <div style="margin-top:6px;font-weight:900;font-stretch:118%;font-size:26px;letter-spacing:-.02em">Na upit · na rate</div>
+        <a href="https://autoskoladule.rs/online-upis/" target="_blank" style="display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:var(--accent);color:#fff;padding:14px 20px;border-radius:8px;font-weight:700;font-size:15px;transition:all .4s cubic-bezier(.2,.8,.2,1)" style-hover="{background:'#FBFAF7',color:'#0B0C0E',transform:'translateY(-2px)'}">Upiši se online →</a>
+      </div>
+    </div>
+    <div data-r="1" style="background:var(--paper);padding:36px 30px 32px;display:flex;flex-direction:column;gap:18px;min-height:400px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+        <span style="font-weight:900;font-stretch:122%;font-size:42px;line-height:1;letter-spacing:-.04em">C · CE</span>
+      </div>
+      <div style="font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">kamion i šleper</div>
+      <div style="display:grid;gap:9px;font-size:15.5px;color:#3B3E44">
+        <div>Obuka na vozilima iz našeg parka</div>
+        <div>Upis sa 20, ispit sa 21 godinom</div>
+        <div>Nove grupe svakog meseca</div>
+      </div>
+      <div style="margin-top:auto;padding-top:20px;border-top:1px solid rgba(11,12,14,.14)">
+        <div style="font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">cena</div>
+        <div style="margin-top:6px;font-weight:900;font-stretch:118%;font-size:26px;letter-spacing:-.02em">Na upit</div>
+        <a href="tel:0606037037" style="display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)">Pozovi za cenu →</a>
+      </div>
+    </div>
+  </div>
+  <div data-r="1" style="margin-top:22px;display:flex;gap:28px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--muted)">
+    <span>Kondicioni časovi se plaćaju po času</span><span>Popust za grupne upise</span><span>Mogućnost plaćanja na više rata</span>
+  </div>
+</section>
+
+<section id="kontakt" style="max-width:1440px;margin:0 auto;padding:110px 32px">
+  <div data-r="1" style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;border-bottom:1px solid rgba(11,12,14,.14);padding-bottom:26px">
+    <div>
+      <div style="font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)">07 — Dođi kod nas</div>
+      <h2 style="margin:14px 0 0;font-weight:900;font-stretch:118%;font-size:clamp(32px,4.2vw,56px);line-height:.96;letter-spacing:-.03em">Dve kancelarije,<br>jedan broj telefona.</h2>
+    </div>
+    <a href="tel:0606037037" style="display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:#fff;padding:17px 26px;border-radius:8px;font-weight:700;font-size:16px;transition:all .4s cubic-bezier(.2,.8,.2,1)" style-hover="{background:'var(--ink)',transform:'translateY(-3px)'}">060 6 037 037 <span style="font-family:var(--mono)">↗</span></a>
+  </div>
+  <div data-grid="2" style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(11,12,14,.14);margin-top:0">
+    <div data-r="1" style="background:var(--paper);padding:36px 4px 36px 0">
+      <h3 style="margin:0;font-weight:900;font-stretch:116%;font-size:26px;letter-spacing:-.02em">Kruševac</h3>
+      <div style="margin-top:16px;display:grid;gap:10px;font-size:16px;color:#3B3E44">
+        <div>Slobodana Jovanovića 6</div>
+        <div style="font-family:var(--mono);font-size:13.5px;letter-spacing:.02em">pon–pet 09–17h · subota 09–14h</div>
+        <a href="mailto:autoskoladule@gmail.com">autoskoladule@gmail.com</a>
+      </div>
+    </div>
+    <div data-r="1" style="background:var(--paper);padding:36px 0 36px 32px">
+      <h3 style="margin:0;font-weight:900;font-stretch:116%;font-size:26px;letter-spacing:-.02em">Varvarin</h3>
+      <div style="margin-top:16px;display:grid;gap:10px;font-size:16px;color:#3B3E44">
+        <div>Slobode 94</div>
+        <div style="font-family:var(--mono);font-size:13.5px;letter-spacing:.02em">pon–pet 08–15h · subotom ne radimo</div>
+        <a href="mailto:autoskoladule@gmail.com">autoskoladule@gmail.com</a>
+      </div>
+    </div>
+  </div>
+  <div data-r="1" style="margin-top:34px;height:380px;overflow:hidden;background:var(--paper2);filter:grayscale(1) contrast(1.06);transition:filter .6s ease" style-hover="{filter:'grayscale(0)'}">
+    <iframe src="https://maps.google.com/maps?q=Slobodana%20Jovanovi%C4%87a%206%2C%20Kru%C5%A1evac&amp;t=m&amp;z=15&amp;output=embed&amp;iwloc=near" title="Mapa — Kruševac" loading="lazy" style="width:100%;height:100%;display:block"></iframe>
+  </div>
+</section>
+
+<footer style="background:var(--ink);color:var(--paper);padding:88px 0 32px">
+  <div style="max-width:1440px;margin:0 auto;padding:0 32px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:48px;flex-wrap:wrap;border-bottom:1px solid rgba(243,241,236,.18);padding-bottom:56px">
+      <h2 style="margin:0;font-weight:900;font-stretch:120%;font-size:clamp(38px,6vw,88px);line-height:.9;letter-spacing:-.04em;max-width:20ch">Sledeća grupa počinje bez tebe?</h2>
+      <a href="https://autoskoladule.rs/online-upis/" target="_blank" style="display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:#fff;padding:20px 30px;border-radius:8px;font-weight:700;font-size:17px;flex:none;transition:all .4s cubic-bezier(.2,.8,.2,1)" style-hover="{background:'var(--paper)',color:'var(--ink)',transform:'translateY(-3px)'}">Upiši se online <span style="font-family:var(--mono)">→</span></a>
+    </div>
+    <div data-grid="3" style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding:44px 0;font-size:15px">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="display:grid;grid-template-columns:9px 9px;grid-template-rows:9px 9px;flex:none">
+            <span style="background:var(--paper)"></span><span style="background:var(--accent)"></span>
+            <span style="background:var(--accent)"></span><span style="background:var(--paper)"></span>
+          </span>
+          <span style="font-weight:900;font-stretch:118%;letter-spacing:-.02em;font-size:19px">AUTO ŠKOLA DULE</span>
+        </div>
+        <p style="margin:16px 0 0;max-width:38ch;color:rgba(243,241,236,.6);line-height:1.6">Obuka vozača u Kruševcu i Varvarinu. A, A1, A2, AM, B, BE, C i CE kategorija.</p>
+      </div>
+      <div style="display:grid;gap:10px;align-content:start;font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase">
+        <a href="#kategorije" style="color:rgba(243,241,236,.72)" style-hover="{color:'var(--accent)'}">Kategorije</a>
+        <a href="#cene" style="color:rgba(243,241,236,.72)" style-hover="{color:'var(--accent)'}">Cene</a>
+        <a href="https://autoskoladule.rs/cenovnik/" target="_blank" style="color:rgba(243,241,236,.72)" style-hover="{color:'var(--accent)'}">Cenovnik</a>
+        <a href="https://autoskoladule.rs/vozila/" target="_blank" style="color:rgba(243,241,236,.72)" style-hover="{color:'var(--accent)'}">Vozila</a>
+        <a href="https://autoskoladule.rs/instruktori/" target="_blank" style="color:rgba(243,241,236,.72)" style-hover="{color:'var(--accent)'}">Naš tim</a>
+      </div>
+      <div style="display:grid;gap:10px;align-content:start;font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase">
+        <a href="https://www.instagram.com/autoskoladule/" target="_blank" style="color:rgba(243,241,236,.72)" style-hover="{color:'var(--accent)'}">Instagram</a>
+        <a href="https://www.facebook.com/dule.autoskola/" target="_blank" style="color:rgba(243,241,236,.72)" style-hover="{color:'var(--accent)'}">Facebook</a>
+        <a href="https://www.youtube.com/channel/UC92BBUXjT8KW2FbSgrHSTdQ" target="_blank" style="color:rgba(243,241,236,.72)" style-hover="{color:'var(--accent)'}">YouTube</a>
+        <a href="tel:0606037037" style="color:rgba(243,241,236,.72)" style-hover="{color:'var(--accent)'}">060 6 037 037</a>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(243,241,236,.18);padding-top:22px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(243,241,236,.45);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
+      <span>© 2026 Auto škola Dule · Sva prava zadržana</span><span>Kruševac · Varvarin</span>
+    </div>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#E23A2E&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#E23A2E&quot;,&quot;#0F62FE&quot;,&quot;#1E9E5A&quot;,&quot;#F2A400&quot;],&quot;section&quot;:&quot;Tema&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Animacije&quot;}}">
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    this.barRef = React.createRef();
+    this.pvRef = React.createRef();
+    this.pvImgRef = React.createRef();
+    this.hdrRef = React.createRef();
+    this.loadRef = React.createRef();
+    this.loadPctRef = React.createRef();
+    this.panelRef = React.createRef();
+    this.loaded = false;
+    this.root = null;
+  }
+  componentDidMount(){
+    const accent = this.props.accent;
+    if (accent) document.documentElement.style.setProperty('--accent', accent);
+    this.reduce = this.props.reduceMotion === true ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    this._io = new IntersectionObserver((ents) => {
+      ents.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'none';
+          this._io.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.05 });
+
+    this._cio = new IntersectionObserver((ents) => {
+      ents.forEach(e => {
+        if (!e.isIntersecting) return;
+        this._cio.unobserve(e.target);
+        const target = parseFloat(e.target.dataset.count);
+        const suffix = e.target.dataset.suffix || '';
+        if (this.reduce) { e.target.textContent = target + suffix; return; }
+        const t0 = performance.now(), dur = 1400;
+        const tick = (now) => {
+          const k = Math.min(1, (now - t0) / dur);
+          const eased = 1 - Math.pow(1 - k, 3);
+          e.target.textContent = Math.round(target * eased) + suffix;
+          if (k < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.4 });
+
+    this._onScroll = () => {
+      const bar = this.barRef.current;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const p = h > 0 ? (window.scrollY / h) * 100 : 0;
+      if (bar) bar.style.width = p.toFixed(2) + '%';
+      const hdr = this.hdrRef.current;
+      if (hdr) {
+        const onHero = window.scrollY < window.innerHeight - 140;
+        hdr.style.setProperty('--ink', onHero ? '#F3F1EC' : '#0B0C0E');
+        hdr.style.setProperty('--paper', onHero ? '#0B0C0E' : '#F3F1EC');
+        hdr.querySelectorAll('[data-navchip]').forEach((c) => {
+          c.style.background = onHero ? 'rgba(9,10,12,.30)' : 'rgba(243,241,236,.90)';
+          c.style.borderColor = onHero ? 'rgba(243,241,236,.16)' : 'rgba(11,12,14,.12)';
+          c.style.boxShadow = onHero ? 'none' : '0 14px 34px -26px rgba(9,10,12,.5)';
+        });
+      }
+    };
+    this._fitNav = () => {
+      const hdr = this.hdrRef.current;
+      if (!hdr) return;
+      const phone = hdr.querySelector('[data-navphone]');
+      const nav = hdr.querySelector('nav');
+      const logo = hdr.querySelector('[data-navchip]');
+      const cta = hdr.querySelector('a[target="_blank"]');
+      if (!nav || !cta) return;
+      const avail = window.innerWidth - 48;
+      const fits = () => {
+        const wLogo = logo ? logo.offsetWidth : 0;
+        const wNav = nav.style.display === 'none' ? 0 : nav.offsetWidth + 10;
+        const wPhone = (!phone || phone.style.display === 'none') ? 0 : phone.offsetWidth + 10;
+        return wLogo + 20 + wNav + wPhone + cta.offsetWidth <= avail;
+      };
+      if (phone) phone.style.display = 'flex';
+      nav.style.display = 'flex';
+      const menu = hdr.querySelector('[data-navmenu]');
+      if (menu) menu.style.display = 'none';
+      if (!fits() && phone) phone.style.display = 'none';
+      if (!fits()) {
+        nav.style.display = 'none';
+        if (menu) menu.style.display = 'flex';
+      }
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    window.addEventListener('resize', this._fitNav);
+
+    this._bind = () => {
+      const bar = this.barRef.current;
+      const scope = (bar && bar.parentElement) || document;
+      let n = 0;
+      scope.querySelectorAll('[data-r]').forEach((el) => {
+        if (el.dataset.rBound) return;
+        el.dataset.rBound = '1'; n++;
+        if (!this.reduce) {
+          const d = (n % 4) * 70;
+          el.style.opacity = '0';
+          el.style.transform = 'translate3d(0,28px,0)';
+          el.style.transition = 'opacity .8s cubic-bezier(.16,1,.3,1) ' + d + 'ms, transform .9s cubic-bezier(.16,1,.3,1) ' + d + 'ms';
+        }
+        this._io.observe(el);
+      });
+      scope.querySelectorAll('[data-count]').forEach((el) => {
+        if (el.dataset.cBound) return;
+        if (el.dataset.hero && !this.loaded) return;
+        el.dataset.cBound = '1';
+        this._cio.observe(el);
+      });
+      this._fitNav();
+      this._onScroll();
+    };
+    this._bind();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this._fitNav());
+    this._startLoader();
+    this._mo = new MutationObserver(() => {
+      clearTimeout(this._t);
+      this._t = setTimeout(this._bind, 60);
+    });
+    this._mo.observe(document.body, { childList: true, subtree: true });
+    this._stop = setTimeout(() => { if (this._mo) this._mo.disconnect(); }, 12000);
+  }
+  _startLoader(){
+    if (this._loaderStarted) return;
+    this._loaderStarted = true;
+    const overlay = this.loadRef.current;
+    if (!overlay) { this.loaded = true; return; }
+    document.body.style.overflow = 'hidden';
+    const pct = this.loadPctRef.current;
+    const t0 = performance.now(), dur = this.reduce ? 400 : 2400;
+    const tick = (now) => {
+      const k = Math.min(1, (now - t0) / dur);
+      if (pct) pct.textContent = 'Učitavanje ' + Math.round(k * 100) + '%';
+      if (k < 1) { requestAnimationFrame(tick); return; }
+      overlay.style.opacity = '0';
+      overlay.style.visibility = 'hidden';
+      overlay.style.pointerEvents = 'none';
+      document.body.style.overflow = '';
+      this.loaded = true;
+      if (this._bind) this._bind();
+      setTimeout(() => { if (overlay.parentNode) overlay.style.display = 'none'; }, 900);
+    };
+    requestAnimationFrame(tick);
+  }
+  componentDidUpdate(){ if (this._bind) this._bind(); if (this._startLoader) this._startLoader(); }
+  componentWillUnmount(){
+    window.removeEventListener('scroll', this._onScroll);
+    window.removeEventListener('resize', this._fitNav);
+    if (this._io) this._io.disconnect();
+    if (this._cio) this._cio.disconnect();
+    if (this._mo) this._mo.disconnect();
+    clearTimeout(this._t); clearTimeout(this._stop);
+  }
+  renderVals(){
+    const pv = () => this.pvRef.current;
+    return {
+      barRef: this.barRef,
+      hdrRef: this.hdrRef,
+      loadRef: this.loadRef,
+      loadPctRef: this.loadPctRef,
+      panelRef: this.panelRef,
+      toggleMenu: () => {
+        const p = this.panelRef.current;
+        if (!p) return;
+        const open = p.style.visibility !== 'visible';
+        p.style.visibility = open ? 'visible' : 'hidden';
+        p.style.opacity = open ? '1' : '0';
+        p.style.pointerEvents = open ? 'auto' : 'none';
+        document.body.style.overflow = open ? 'hidden' : '';
+      },
+      panelClick: (e) => {
+        if (e.target.tagName !== 'A') return;
+        const p = this.panelRef.current;
+        if (!p) return;
+        p.style.visibility = 'hidden';
+        p.style.opacity = '0';
+        p.style.pointerEvents = 'none';
+        document.body.style.overflow = '';
+      },
+      pvRef: this.pvRef,
+      pvImgRef: this.pvImgRef,
+      catEnter: (e) => {
+        const row = e.currentTarget;
+        row.style.background = 'rgba(11,12,14,.04)';
+        row.style.paddingLeft = '26px';
+        const l = row.querySelector('[data-l]'); if (l) l.style.color = 'var(--accent)';
+        const x = row.querySelector('[data-x]'); if (x) { x.style.opacity = '1'; x.style.transform = 'translateX(6px)'; x.style.color = 'var(--accent)'; }
+        if (this.reduce || window.matchMedia('(pointer:coarse)').matches) return;
+        const img = this.pvImgRef.current, box = pv();
+        if (img && box) { img.src = row.dataset.img; box.style.opacity = '1'; box.style.transform = box.style.transform.replace(/scale\([^)]*\)/, 'scale(1)'); }
+      },
+      catLeave: (e) => {
+        const row = e.currentTarget;
+        row.style.background = 'transparent';
+        row.style.paddingLeft = '8px';
+        const l = row.querySelector('[data-l]'); if (l) l.style.color = 'var(--ink)';
+        const x = row.querySelector('[data-x]'); if (x) { x.style.opacity = '.35'; x.style.transform = 'none'; x.style.color = 'var(--ink)'; }
+        const box = pv();
+        if (box) { box.style.opacity = '0'; box.style.transform = box.style.transform.replace(/scale\([^)]*\)/, 'scale(.92)'); }
+      },
+      catMove: (e) => {
+        const box = pv();
+        if (!box || this.reduce || window.matchMedia('(pointer:coarse)').matches) return;
+        const host = e.currentTarget.getBoundingClientRect();
+        const x = e.clientX - host.left, y = e.clientY - host.top;
+        box.style.transform = 'translate3d(' + (x - 140) + 'px,' + (y - 100) + 'px,0) scale(' + (box.style.opacity === '1' ? 1 : 0.92) + ')';
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
